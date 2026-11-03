@@ -14,7 +14,7 @@ out-of-memory crashes, relay races) and was hardened against them.
 | File | What it does |
 |---|---|
 | `telegram-monitor/` | Claude Code **plugin scaffold** (`.claude-plugin/`) with background monitors + a security-hardened auth layer and integrity-gated config |
-| `telegram_ack_daemon.py` | On every new user message, instantly writes a `📥 #<30 random digits>` receipt to the outbox — the user always sees the bridge is alive |
+| `telegram_ack_daemon.py` | On every new user message, instantly writes a `[ACK] #<30 random digits>` receipt to the outbox — the user always sees the bridge is alive |
 | `inbox_wake.py` | Lightweight wake: when a new message lands, types `check inbox` into the always-on Claude session's terminal |
 | `inbox_monitor.py` | Watches the inbox, flags the session, sends rate-limited Telegram acks, and alerts if the relay (outbox → Telegram) is down |
 | `claude_deadman.sh` | Last-resort watchdog: if no Claude session processes the messages, it pings the user **directly** (bypassing the relay) and auto-relaunches the session |
@@ -48,7 +48,7 @@ Telegram ◀──(relay: outbox 200 OK)───┴── claude_outbox.json �
 3. Configure the environment (see below), then start the pieces:
 
 ```bash
-python3 telegram_ack_daemon.py &   # instant 📥 receipts
+python3 telegram_ack_daemon.py &   # instant ACK receipts
 python3 inbox_wake.py &            # wake the session on new messages
 python3 inbox_monitor.py &         # inbox watch + relay health alerts
 ./claude_deadman.sh &              # direct alert + auto-relaunch if session dies
