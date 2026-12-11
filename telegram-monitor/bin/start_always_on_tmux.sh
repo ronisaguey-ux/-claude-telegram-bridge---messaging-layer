@@ -16,7 +16,7 @@
 set -u
 
 SESS="oculus"
-MON_DIR="/home/roni/Roni_workspace/oculus/scripts/telegram-monitor"
+MON_DIR="/home/roni/Roni_workspace/security/oculus/scripts/telegram-monitor"
 
 if tmux has-session -t "$SESS" 2>/dev/null; then
   # Self-heal: if the tmux session exists but the claude process inside is

@@ -14,8 +14,8 @@
 # "/telegram-monitor/bin/" tier-0 rule protects it (the previous monitor was
 # SIGTERM'd twice — exit 143/144).
 
-INBOX="/home/roni/Roni_workspace/audits_plans/claude_inbox.json"
-PY="/home/roni/Roni_workspace/oculus/.venv-orch/bin/python"
+INBOX="/home/roni/Roni_workspace/security/audits/plans/audits_plans/claude_inbox.json"
+PY="/home/roni/Roni_workspace/security/oculus/.venv-orch/bin/python"
 
 last=$("$PY" - "$INBOX" <<'PYEOF'
 import json, sys
