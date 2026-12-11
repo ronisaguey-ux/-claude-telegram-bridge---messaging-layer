@@ -25,7 +25,7 @@ from datetime import datetime
 
 from telegram_common.json_io import load_json, save_json  # Shared atomic I/O
 
-INBOX_PATH = os.getenv("AUDITS_PLANS_DIR", "/home/roni/Roni_workspace/audits_plans")
+INBOX_PATH = os.getenv("AUDITS_PLANS_DIR", "/home/roni/Roni_workspace/security/audits/plans/audits_plans")
 INBOX_FILE = os.path.join(INBOX_PATH, "claude_inbox.json")
 OUTBOX_FILE = os.path.join(INBOX_PATH, "claude_outbox.json")
 STATE_FILE = os.path.join(INBOX_PATH, ".ack_daemon_state.json")
