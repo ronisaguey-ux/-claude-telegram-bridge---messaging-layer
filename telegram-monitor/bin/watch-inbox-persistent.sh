@@ -10,7 +10,7 @@
 #   offset after replying. If this watcher dies and restarts, it re-reads the
 #   offset file and re-emits anything beyond it (never loses mid-turn arrivals).
 
-INBOX="${WAKE_INBOX:-${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/audits_plans}/claude_inbox.json}"
+INBOX="${WAKE_INBOX:-${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/security/audits/plans/audits_plans}/claude_inbox.json}"
 OFFSET="${WAKE_OFFSET:-/tmp/telegram_monitor_offset}"
 
 seen=$(cat "$OFFSET" 2>/dev/null || echo 0)
