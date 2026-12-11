@@ -21,10 +21,10 @@
 # TELEGRAM_CHAT_ID). NEVER echoed — only used inside the send.
 
 ENV_FILE="$HOME/.claude/channels/telegram/.env"
-INBOX="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/audits_plans}/claude_inbox.json"
-OUTBOX="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/audits_plans}/claude_outbox.json"
-MAIN_INBOX="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/audits_plans}/claude_main_inbox.json"
-HANDOFF="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/audits_plans}/handoff_session_8_7.md"
+INBOX="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/security/audits/plans/audits_plans}/claude_inbox.json"
+OUTBOX="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/security/audits/plans/audits_plans}/claude_outbox.json"
+MAIN_INBOX="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/security/audits/plans/audits_plans}/claude_main_inbox.json"
+HANDOFF="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/security/audits/plans/audits_plans}/handoff_session_8_7.md"
 RELAY_LOG="/tmp/orchestrator_start_test.log"
 MAIN_DIR="${MAIN_DIR:-$HOME/.claude/projects}"
 LOCK="/tmp/claude_deadman.lock"
@@ -33,7 +33,7 @@ LOG="/tmp/claude_deadman.log"
 # (2026-08-07: my _plan_path bug froze execution for 7.5h — process stayed
 # alive, relay kept working, only orchestrator.log had the error. phase_monitor
 # checks subagents/OmniRoute, not orchestrator phase errors.)
-PIPE_LOG="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/audits_plans}/orchestrator_stdout.log"
+PIPE_LOG="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/security/audits/plans/audits_plans}/orchestrator_stdout.log"
 PIPE_STATE="/tmp/claude_deadman_pipe.state"
 PIPE_FRESH=3600   # only alert on errors newer than this many seconds
 
@@ -154,7 +154,7 @@ relaunch_main() {
   # Extract a compact conversation copy of the session for the successor to
   # read (user request 2026-08-08), then relaunch with bypassPermissions.
   "${PYTHON:-python3}" \
-    "$HOME/Roni_workspace/audits_plans/extract_session_convo.py" "$newest_jsonl" --max-turns 400 \
+    "$HOME/Roni_workspace/security/audits/plans/audits_plans/extract_session_convo.py" "$newest_jsonl" --max-turns 400 \
     >>"$LOG" 2>&1
   tmux new-window -t ${TMUX_SESSION:-main} -n claude-resume \
     "cd ${PLUGIN_DIR:-$HOME/.claude/plugins/telegram-monitor} && claude --resume \"$newest_jsonl\" --plugin-dir ${PLUGIN_DIR:-$HOME/.claude/plugins/telegram-monitor} --permission-mode bypassPermissions" 2>>"$LOG"

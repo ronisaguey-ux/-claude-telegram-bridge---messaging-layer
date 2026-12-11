@@ -12,7 +12,7 @@
 # Must be fast (<100ms): jq + printf only. Never fails loudly.
 
 set -u
-HEARTBEAT="/home/roni/Roni_workspace/audits_plans/claude_heartbeat.jsonl"
+HEARTBEAT="/home/roni/Roni_workspace/security/audits/plans/audits_plans/claude_heartbeat.jsonl"
 
 input=$(cat)
 
