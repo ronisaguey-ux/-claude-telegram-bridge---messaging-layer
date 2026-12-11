@@ -8,6 +8,6 @@
 #
 # Contract: one line per new event; `tail -n 0` so historical log lines are
 # never re-emitted.
-LOG="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/audits_plans}/auto_responder.log"
+LOG="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/security/audits/plans/audits_plans}/auto_responder.log"
 [[ -f "$LOG" ]] || touch "$LOG"
 tail -n 0 -F "$LOG" | grep -E --line-buffered "REPLY|-> ok|ESCALATED|ERROR|Loop error"
