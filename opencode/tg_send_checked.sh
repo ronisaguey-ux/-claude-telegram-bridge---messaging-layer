@@ -9,7 +9,7 @@
 #
 # Usage: tg_send_checked.sh "message"        (or  tg_send_checked.sh --file path)
 set -euo pipefail
-BRIDGE=/home/roni/Roni_workspace/telebridge
+BRIDGE=/home/roni/Roni_workspace/infra/telegram/telebridge
 set -a; [ -f "$BRIDGE/bot.env" ] && . "$BRIDGE/bot.env"; set +a
 : "${TELEGRAM_BOT_TOKEN:?bot.env missing TELEGRAM_BOT_TOKEN}"
 
