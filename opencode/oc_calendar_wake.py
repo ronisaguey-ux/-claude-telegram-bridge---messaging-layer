@@ -39,7 +39,7 @@ from pathlib import Path
 
 DB = os.environ.get(
     "OC_CALENDAR_DB",
-    "/home/roni/Roni_workspace/helpotron/data/db/helpotron.db",
+    "/home/roni/Roni_workspace/projects/helpotron/app/helpotron/data/db/helpotron.db",
 )
 MARKER = Path(
     os.path.expanduser("~/.local/share/opencode/calendar_wake.last")

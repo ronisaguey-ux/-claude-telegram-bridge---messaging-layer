@@ -29,7 +29,7 @@ from pathlib import Path
 
 DB = os.environ.get(
     "OC_HELPTICKET_DB",
-    "/home/roni/Roni_workspace/helpotron/data/db/helpotron.db",
+    "/home/roni/Roni_workspace/projects/helpotron/app/helpotron/data/db/helpotron.db",
 )
 STATE = Path(
     os.environ.get(
