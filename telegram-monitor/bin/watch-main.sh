@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # watch-main.sh — emit one stdout line per NEW message from the MAIN session
 # (claude_monitor_inbox.json), waking the monitor session when main writes.
-INBOX="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/audits_plans}/claude_monitor_inbox.json"
+INBOX="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/security/audits/plans/audits_plans}/claude_monitor_inbox.json"
 STATE="/tmp/telegram_monitor_main_offset"
 if [[ ! -f "$STATE" ]]; then echo "$(jq 'length' "$INBOX" 2>/dev/null || echo 0)" > "$STATE"; fi
 while true; do

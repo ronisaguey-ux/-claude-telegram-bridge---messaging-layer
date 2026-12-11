@@ -13,9 +13,9 @@
 # We now track the newest ts seen (/tmp/telegram_monitor_last_ts) and process
 # anything strictly newer.
 
-INBOX="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/audits_plans}/claude_inbox.json"
+INBOX="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/security/audits/plans/audits_plans}/claude_inbox.json"
 STATE_TS="/tmp/telegram_monitor_last_ts"
-MAIN_INBOX="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/audits_plans}/claude_main_inbox.json"
+MAIN_INBOX="${AUDITS_PLANS_DIR:-$HOME/Roni_workspace/security/audits/plans/audits_plans}/claude_main_inbox.json"
 PY="${PYTHON:-python3}"
 
 # Initialize to the newest ts on first run so we only process FUTURE messages.
