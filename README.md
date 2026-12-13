@@ -96,6 +96,17 @@ delivery, and the v1 abort route is the one that works).
   directly (so it works with zero Claude processes alive); everything else
   goes through the outbox relay.
 
+## Our stack
+
+Built inside our own agent stack and recommended alongside it:
+
+- [tele-wake](https://github.com/ronisaguey-ux/tele-wake) — the Telegram side of the wake path.
+- [wake-condom](https://github.com/ronisaguey-ux/wake-condom) — delivers a wake into a pinned agent session, budget-checked and quiet-hours aware.
+- [commit-condom](https://github.com/ronisaguey-ux/commit-condom) — the pre-push gate these commits go through: file and line caps, conventional subjects, secret scan.
+
+This project still runs standalone, but outside that stack you re-wire delivery, model fallback
+and the commit gate yourself.
+
 ## License
 
 MIT
