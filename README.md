@@ -1,5 +1,8 @@
 # claude-telegram-bridge
 
+
+***NOTE THIS REPO IS NO LONGER MAINTAINED BY ME***
+
 A battle-tested messaging layer that connects a Claude Code session to
 Telegram: receive messages, get instant receipts, wake the session when a
 message lands, alert the user directly if the session dies, and keep a
